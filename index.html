@@ -35,6 +35,59 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 @media(max-width:699px){.game-grid{display:flex;flex-direction:column}.stage-wrap{display:contents}.stage{order:0;height:clamp(245px,36vh,340px);min-height:245px}.controls{order:1}.log{order:2}.hud{margin-top:9px}}
 @media(max-width:365px){#app{padding:9px 9px 13px}.stage{min-height:235px;height:37vh}.item-name{font-size:10px}.action{padding:9px}.action b{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+.meter-header strong{font-size:11px;letter-spacing:.5px}
+.meter-label{font:11px Arial,sans-serif;color:#baa68c;margin-top:7px}
+.turn{font-size:12px;letter-spacing:.5px;color:#c8d9af;border:1px solid #536047;padding:5px 8px;border-radius:4px;background:#23281f}
+.turn.enemy{border-color:#824e3f;background:#3a201a;color:#ec9b89}
+.section-label{font-size:11px;letter-spacing:.65px}
+.charges{gap:7px}
+.readout{font:13px/1.35 Arial,sans-serif;color:#d9c9b0}
+.charge-help{font:11px/1.4 Arial,sans-serif;color:#a89c87;margin-top:5px}
+.fear-text{font-size:11px}
+.action{min-height:84px;padding:13px 10px;gap:7px}
+.action b{font-size:14px;letter-spacing:0;line-height:1.2}
+.action small{font:12px/1.35 Arial,sans-serif;color:#dfcbb1}
+.actions{grid-template-columns:1fr 1fr}
+.turn-guide{font:12px/1.4 Arial,sans-serif;color:#c2b49d;margin:9px 0 0}
+.result{border:1px solid #957b55;border-left:4px solid #c39b65;border-radius:7px;background:linear-gradient(145deg,#2c261d,#191612);padding:13px;margin:10px 0;box-shadow:0 6px 20px #0006}
+.result[data-tone="danger"]{border-left-color:#e27a60}
+.result[data-tone="calm"]{border-left-color:#a8bd8a}
+.result-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.result-symbol{width:37px;height:37px;display:grid;place-items:center;flex:none;border:1px solid #9a805a;border-radius:6px;color:#e5c597;background:#30271c;font:24px Georgia,serif}
+.result[data-tone="danger"] .result-symbol{color:#ffb19b;border-color:#b7503c;background:#44271f}
+.result[data-tone="calm"] .result-symbol{color:#d4e5b4;border-color:#75894e;background:#2d3823}
+.result-actor{font:10px Arial,sans-serif;letter-spacing:1px;color:#c6b59b;text-transform:uppercase;margin-bottom:3px}
+.result-title{font:700 19px/1.15 Arial,sans-serif;color:#f2dec1}
+.result-desc{font:14px/1.45 Arial,sans-serif;color:#e0d0b8;margin:0 0 7px}
+.result-extra{font:12px/1.4 Arial,sans-serif;color:#c6b69b;margin:0 0 9px}
+.next-btn{width:100%;min-height:47px;border:1px solid #b9935f;border-radius:5px;padding:11px;background:linear-gradient(#634c2e,#463521);font:700 15px Arial,sans-serif;color:#fff0d6}
+.next-btn:active{background:#80613a}
+.next-detail{display:block;text-align:center;margin-top:7px;font:11px Arial,sans-serif;color:#b6a58c}
+.notice{border:1px solid #5e4d35;border-radius:4px;padding:9px 10px;margin:8px 0;color:#e2c99e;font:13px/1.4 Arial,sans-serif;background:#272119}
+.inventory{grid-template-columns:repeat(2,1fr)}
+.item{min-height:70px;align-items:flex-start;text-align:left;padding:9px 28px 9px 11px;gap:3px}
+.item-name{font:700 13px Arial,sans-serif;color:#e4d2b6}
+.item-symbol{font-size:18px;position:absolute;right:10px;bottom:7px}
+.item-effect{font:11px/1.3 Arial,sans-serif;color:#b7aa94}
+.count{font-size:11px}
+.tutorial-label{color:#d3bc96;letter-spacing:.6px}
+.tutorial-demo{padding:13px;background:#1a1814;border:1px solid #6b563b;border-radius:5px;margin:12px 0;color:#ecd9ba;font:14px/1.5 Arial,sans-serif}
+.tutorial-demo b{display:block;margin-bottom:5px;color:#f4dfb9}
+.tutorial-demo .charges{margin:8px 0}
+.modal{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px)}
+.stage.impact{animation:subtle-hit .45s ease-out}.stage.flicker{animation:none}
+@keyframes subtle-hit{0%{box-shadow:inset 0 0 60px #7f291c}100%{box-shadow:inset 0 0 35px #000}}
+.flash.active{animation:none}
+@media(max-width:699px){
+.stage{height:clamp(182px,27vh,255px);min-height:182px;background-position:center 38%}
+.dialogue{bottom:8px;left:8px;right:8px}.speech{font-size:17px}
+.meter{padding:9px}.meter-header{margin-bottom:6px}
+.console{padding:10px}.top-actions{gap:4px}
+.action small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -43,14 +96,21 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <main class="game-grid">
 <div class="stage-wrap"><section class="stage" id="stage"><div class="stage-top"><span class="rec">КАМЕРА 01</span><span class="tiny" id="chapter">КАМЕРА ОЖИДАНИЯ</span></div><div class="dialogue"><div class="eyebrow">Дилер</div><p class="speech" id="speech">«Ты всё-таки пришёл.»</p></div></section><div class="log" id="log" aria-live="polite"></div></div>
 <div class="controls">
-<div class="hud"><div class="meter"><div class="meter-header"><strong>ТЫ</strong><span class="num" id="pNum"></span></div><div class="segments" id="pHp"></div></div><div class="meter dealer"><div class="meter-header"><strong>ДИЛЕР</strong><span class="num" id="dNum"></span></div><div class="segments" id="dHp"></div></div></div>
-<section class="console"><div class="console-head"><span class="section-label">Механизм</span><span class="turn" id="turn">Ожидание</span></div><div class="charges" id="cells"></div><div class="readout"><span id="counts"></span><span id="scan"></span></div><div class="fear-row"><span class="fear-text">СТРАХ</span><div class="fear-track"><div class="fear-fill" id="fear"></div></div><span class="fear-text" id="fearNum"></span></div></section>
-<div class="actions"><button class="action" id="attack"><b>⊕ ИМПУЛЬС</b><small>Направить заряд в Дилера</small></button><button class="action secondary" id="vent"><b>↯ СБРОС</b><small>Безопасно рассеять заряд</small></button></div>
-<div class="section-top"><span class="section-label">На столе</span><span class="tiny" id="itemHint">Предметы</span></div>
+<div class="hud"><div class="meter"><div class="meter-header"><strong>ТЫ</strong><span class="num" id="pNum"></span></div><div class="segments" id="pHp"></div><div class="meter-label">Твои очки жизни</div></div><div class="meter dealer"><div class="meter-header"><strong>ДИЛЕР</strong><span class="num" id="dNum"></span></div><div class="segments" id="dHp"></div><div class="meter-label">Очки жизни Дилера</div></div></div>
+<section class="console"><div class="console-head"><span class="section-label">Заряды в механизме</span><span class="turn" id="turn">Ожидание</span></div><div class="charges" id="cells"></div><div class="readout"><span id="counts"></span><span id="scan"></span></div><div class="charge-help" id="chargeHelp">Это количество зарядов, не их порядок.</div><div class="fear-row"><span class="fear-text">СТРАХ</span><div class="fear-track"><div class="fear-fill" id="fear"></div></div><span class="fear-text" id="fearNum"></span></div></section>
+<div id="turnGuide" class="turn-guide">Выбери действие. Время не ограничено.</div>
+<div class="actions" id="actions"><button class="action" id="attack"><b>Атаковать Дилера</b><small>Красный: −1 у Дилера.<br>Серый: без урона.<br>Затем его ход.</small></button><button class="action secondary" id="vent"><b>Сбросить заряд</b><small>Серый: ещё один ход.<br>Красный: ход Дилера, страх +9.</small></button></div>
+<section class="result" id="result" hidden aria-live="polite">
+<div class="result-top"><div class="result-symbol" id="resultSymbol">◇</div><div><div class="result-actor" id="resultActor"></div><div class="result-title" id="resultTitle"></div></div></div>
+<p class="result-desc" id="resultDesc"></p><p class="result-extra" id="resultExtra"></p>
+<button class="next-btn" id="continueTurn">Продолжить</button><span class="next-detail">Игра ждёт твоего нажатия</span>
+</section>
+<div class="notice" id="notice" hidden></div>
+<div class="section-top"><span class="section-label">Предметы</span><span class="tiny" id="itemHint">Не тратят ход</span></div>
 <div class="inventory" id="inventory"></div>
 <div class="sub-actions"><button class="sub-btn" id="deal">◇ Сделка</button><button class="sub-btn" id="escape">⎋ Дверь</button></div>
 </div></main>
-<footer class="footer">OBSIDIAN SOFTWARE WORKS · V0.1.0</footer>
+<footer class="footer">OBSIDIAN SOFTWARE WORKS · V0.2.0</footer>
 </div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true"><section class="modal" id="modal"></section></div>
 <div class="flash" id="flash"></div>
@@ -58,10 +118,10 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 'use strict';
 const $=id=>document.getElementById(id);
 const ITEMS={
-lens:{name:"Линза",symbol:"◉",desc:"Показывает следующий заряд. При высоком страхе возможна ложная картинка."},
-fuse:{name:"Предохран.",symbol:"ϟ",desc:"Щит от ближайшего вражеского импульса."},
-coil:{name:"Катушка",symbol:"◎",desc:"Удваивает урон следующего импульса, если заряд активный."},
-talisman:{name:"Амулет",symbol:"✣",desc:"Снимает 30 страха, восстанавливает свет."}
+lens:{name:"Линза",symbol:"◉",effect:"Узнать заряд",desc:"Показывает следующий заряд. При высоком страхе возможна ложная картинка."},
+fuse:{name:"Щит",symbol:"ϟ",effect:"Блок 1 атаки",desc:"Щит от ближайшего вражеского импульса."},
+coil:{name:"Катушка",symbol:"◎",effect:"Урон ×2",desc:"Удваивает урон следующего импульса, если заряд активный."},
+talisman:{name:"Амулет",symbol:"✣",effect:"Страх −30",desc:"Снимает 30 страха, восстанавливает свет."}
 };
 const CHAPTERS=["Приглашение","Проклятие","Последняя дверь"];
 const LIES=["«Я точно знаю: следующий заряд пустой.»","«В механизме безопасный заряд. Доверься мне.»","«Тебе ведь кажется, что ты всё контролируешь?»"];
@@ -79,35 +139,119 @@ function say(v){s.speech=v}
 function fear(n){s.fear=Math.max(0,Math.min(100,s.fear+n))}
 function save(){if(s)write(SAVE,s)}
 function reload(){let total=Math.min(9,4+s.round),red=Math.max(1,Math.floor(total*(s.mode==='nightmare'?.65:.48+Math.random()*.12)));s.deck=shuffle([...Array(red).fill(1),...Array(total-red).fill(0)]);s.scan=null;s.dark=false;log(s.mode==='nightmare'?'Механизм перезаряжен. Состав неизвестен.':'Механизм перезаряжен: '+red+' активных, '+(total-red)+' пустых.')}
-function start(mode){clearTimeout(timer);s={mode,round:1,p:4,d:mode==='nightmare'?5:4,maxP:4,maxD:mode==='nightmare'?5:4,deck:[],log:[],fear:mode==='nightmare'?25:0,pShield:false,dShield:false,boost:false,inventory:inv(),turn:'player',scan:null,dark:false,usedDeal:false,ventCount:0,actions:0,lastMoves:[],phase:'play',speech:'«Правила просты. Открой дверь — или останься здесь.»'};reload();closeModal();commit()}
-function advance(){s.round++;stats.best=Math.max(stats.best,s.round);write(STATS,stats);s.maxP=Math.min(6,3+s.round);s.maxD=Math.min(8,3+s.round+(s.mode==='nightmare'?1:0));s.p=s.maxP;s.d=s.maxD;s.inventory=inv();fear(-20);s.pShield=s.dShield=s.boost=false;s.usedDeal=false;s.ventCount=0;s.phase='play';s.turn='player';s.log=[];say('«Следующая комната. У тебя ещё есть время.»');reload();closeModal();commit()}
+function start(mode){clearTimeout(timer);s={mode,round:1,p:4,d:mode==='nightmare'?5:4,maxP:4,maxD:mode==='nightmare'?5:4,deck:[],log:[],fear:mode==='nightmare'?25:0,pShield:false,dShield:false,boost:false,inventory:inv(),turn:'player',scan:null,dark:false,usedDeal:false,ventCount:0,actions:0,lastMoves:[],phase:'play',pending:null,notice:'',speech:'«Правила просты. Открой дверь — или останься здесь.»'};reload();closeModal();commit()}
+function advance(){s.round++;stats.best=Math.max(stats.best,s.round);write(STATS,stats);s.maxP=Math.min(6,3+s.round);s.maxD=Math.min(8,3+s.round+(s.mode==='nightmare'?1:0));s.p=s.maxP;s.d=s.maxD;s.inventory=inv();fear(-20);s.pShield=s.dShield=s.boost=false;s.usedDeal=false;s.ventCount=0;s.phase='play';s.turn='player';s.pending=null;s.notice='';s.log=[];say('«Следующая комната. У тебя ещё есть время.»');reload();closeModal();commit()}
 function counts(){let r=s.deck.filter(Boolean).length;return {r,b:s.deck.length-r}}
-function canAct(){return !!s&&s.phase==='play'&&s.turn==='player'&&!modalOpen}
+function canAct(){return !!s&&s.phase==='play'&&s.turn==='player'&&!s.pending&&!modalOpen}
 function commit(){save();render();schedule()}
-function schedule(){clearTimeout(timer);if(s?.phase==='play'&&s.turn==='dealer'&&!modalOpen)timer=setTimeout(dealer,1100)}
+function schedule(){/* Manual pacing: only the player's explicit button press advances the dealer. */clearTimeout(timer)}
 function draw(){let n=s.deck.shift();s.scan=null;if(s.dark&&Math.random()<.35)s.dark=false;return n}
 function animate(hit){let stage=$('stage');stage.classList.remove('impact','flicker');void stage.offsetWidth;stage.classList.add(hit?'impact':'flicker');if(hit){$('flash').classList.remove('active');void $('flash').offsetWidth;$('flash').classList.add('active')}audio(hit?'hit':'empty')}
-function consume(who,action){if(!s.deck.length)reload();let v=draw(),player=who==='player';s.actions++;if(action==='attack'){if(v){let dmg=player&&s.boost?2:1;if(player)s.boost=false;let target=player?'d':'p',shield=player?'dShield':'pShield';if(s[shield]){s[shield]=false;log((player?'Дилер':'Ты')+' поглотил импульс щитом.');animate(false)}else{s[target]=Math.max(0,s[target]-dmg);log((player?'Ты':'Дилер')+' нанёс '+dmg+' урона стабильности.');animate(true);if(!player)fear(17)}}else{if(player)s.boost=false;log((player?'Твой':'Импульс Дилера')+(player?' импульс пуст.':' оказался пустым.'));animate(false)}s.turn=player?'dealer':'player'}
-else{log((player?'Ты':'Дилер')+' рассеял '+(v?'активный':'пустой')+' заряд.');animate(false);if(player){s.ventCount++;fear(v?9:-6)}s.turn=v?(player?'dealer':'player'):who}
-if(checkEnd())return;if(!s.deck.length)reload();if(s.mode==='nightmare'||s.round>=2){if(!s.dark&&Math.random()<(s.mode==='nightmare'?.24:.12)){s.dark=true;fear(12);log('Свет погас. Показания недоступны.');say('«Не бойся темноты. Она уже здесь.»')}else if(!s.dark&&Math.random()<.22)say(pick(LIES));else if(!s.dark)say(pick(TALK))}else say(pick(TALK));commit()}
+function consume(who,action){
+ if(!s.deck.length)reload();
+ let v=draw(),player=who==='player',actor=player?'Ты':'Дилер',target=player?'Дилер':'Ты',dest=player?'Дилера':'тебя',text='',extra='',tone=v?'danger':'calm',beforeFear=s.fear;
+ s.actions++;s.notice='';
+ if(action==='attack'){
+   let dmg=player&&s.boost?2:1;
+   if(player)s.boost=false;
+   if(v){
+     let key=player?'d':'p',shield=player?'dShield':'pShield';
+     if(s[shield]){s[shield]=false;text=(player?'Щит Дилера':'Твой щит')+' заблокировал удар. Никто не потерял очки жизни.';animate(false)}
+     else{let actual=Math.min(s[key],dmg);s[key]-=actual;text=player?'Дилер потерял '+actual+' '+lifeWord(actual)+'.':'Ты потерял '+actual+' '+lifeWord(actual)+'.';animate(true);if(!player)fear(17)}
+   }else{text='Урон не нанесён. '+(player?'Дилер':'Ты')+' не потерял очки жизни.';animate(false)}
+   s.turn=player?'dealer':'player';
+ }else{
+   if(player){s.ventCount++;fear(v?9:-6)}
+   s.turn=v?(player?'dealer':'player'):who;
+   text=v?'Заряд рассеян без урона. Ход переходит противнику.':(player?'Ты сохраняешь ход.':'Дилер сохраняет ход.')+' Заряд рассеян без урона.';
+   animate(false);
+ }
+ log(actor+(action==='attack'?': атака':': сброс')+' — '+(v?'активный':'пустой')+' заряд. '+text);
+ s.pending={actor:actor+(action==='attack'?' · АТАКА':' · СБРОС'),title:v?'Активный заряд':'Пустой заряд',desc:text,tone,symbol:v?'ϟ':'○',extra:''};
+ if(checkEnd()){s.pending.extra=s.p<=0?'Твоя стабильность закончилась.':'Стабильность Дилера закончилась.';save();render();return}
+ if(!s.deck.length){reload();extra='Механизм перезаряжен. '}
+ if(s.mode==='nightmare'||s.round>=2){
+   if(!s.dark&&Math.random()<(s.mode==='nightmare'?.24:.12)){s.dark=true;fear(12);log('Свет погас. Показания недоступны.');extra+='Свет погас. ';say('«Не бойся темноты. Она уже здесь.»')}
+   else if(!s.dark&&Math.random()<.22)say(pick(LIES));else if(!s.dark)say(pick(TALK))
+ }else say(pick(TALK));
+ let delta=s.fear-beforeFear;if(delta)extra+='Страх '+(delta>0?'+':'')+delta+'%. ';
+ s.pending.extra=extra+(s.turn==='player'?'Следующий ход — твой.':'Следующий ход — Дилера.');
+ commit()
+}
+function lifeWord(n){return n===1?'очко жизни':n>=2&&n<=4?'очка жизни':'очков жизни'}
+function continueTurn(){
+ if(!s||modalOpen)return;
+ if(s.pending){s.pending=null;save()}
+ if(s.phase==='between'){render();showBetween();return}
+ if(s.phase==='ended'){render();showEnd();return}
+ if(s.phase==='play'&&s.turn==='dealer'){dealer();return}
+ render();save()
+}
 function playerAct(action){if(!canAct())return;s.lastMoves=(s.lastMoves||[]).concat(action).slice(-8);consume('player',action)}
-function dealer(){if(!s||s.phase!=='play'||s.turn!=='dealer'||modalOpen)return;let {r,b}=counts(),chance=r/(r+b||1),fearful=s.fear>=60;if(s.round>=2&&Math.random()<.13&&!s.dShield){s.dShield=true;log('Дилер активировал защитный контур.')}let moves=s.lastMoves||[],cautious=moves.length>=4&&moves.filter(x=>x==='vent').length/moves.length>=.65;let threshold=cautious?.25:.34;let action=(chance<threshold||(chance<.5&&Math.random()<(cautious?.15:.45)))?'vent':'attack';if(s.mode==='nightmare'&&fearful&&Math.random()<.15){s.dark=true;log('Дилер выключил свет.')}consume('dealer',action)}
-function checkEnd(){if(s.p<=0){finish('loss');return true}if(s.d<=0){if(s.mode!=='endless'&&s.round>=3){finish('win');return true}s.phase='between';s.turn='none';save();render();showBetween();return true}return false}
-function finish(outcome){s.phase='ended';s.outcome=outcome;s.turn='none';clearTimeout(timer);stats.best=Math.max(stats.best,s.round);if(outcome==='win')stats.wins++;else if(outcome==='escape')stats.escapes++;else stats.losses++;write(STATS,stats);save();render();showEnd()}
-function itemUse(key){if(!canAct()||!s.inventory[key])return;if((key==='fuse'&&s.pShield)||(key==='coil'&&s.boost)){say('«Этот контур уже активен.»');render();return}if(key==='lens'&&s.dark){say('«Линза бесполезна в темноте.»');render();return}s.inventory[key]--;switch(key){case'lens':{let v=s.deck[0];if(s.fear>=65&&Math.random()<.35){v=1-v;log('Изображение в линзе дрожит.')}s.scan=v?'АКТИВНЫЙ':'ПУСТОЙ';log('Линза: '+s.scan.toLowerCase()+' заряд.');break}case'fuse':s.pShield=true;log('Щит активирован.');break;case'coil':s.boost=true;log('Катушка заряжена: следующий импульс ×2.');break;case'talisman':fear(-30);s.dark=false;log('Амулет погасил помехи и снизил страх.');break}audio();commit()}
+function dealer(){if(!s||s.phase!=='play'||s.turn!=='dealer'||s.pending||modalOpen)return;let {r,b}=counts(),chance=r/(r+b||1),fearful=s.fear>=60;if(s.round>=2&&Math.random()<.13&&!s.dShield){s.dShield=true;log('Дилер активировал защитный контур.')}let moves=s.lastMoves||[],cautious=moves.length>=4&&moves.filter(x=>x==='vent').length/moves.length>=.65;let threshold=cautious?.25:.34;let action=(chance<threshold||(chance<.5&&Math.random()<(cautious?.15:.45)))?'vent':'attack';if(s.mode==='nightmare'&&fearful&&Math.random()<.15){s.dark=true;log('Дилер выключил свет.')}consume('dealer',action)}
+function checkEnd(){if(s.p<=0){finish('loss');return true}if(s.d<=0){if(s.mode!=='endless'&&s.round>=3){finish('win');return true}s.phase='between';s.turn='none';save();render();if(!s.pending)showBetween();return true}return false}
+function finish(outcome){s.phase='ended';s.outcome=outcome;s.turn='none';clearTimeout(timer);stats.best=Math.max(stats.best,s.round);if(outcome==='win')stats.wins++;else if(outcome==='escape')stats.escapes++;else stats.losses++;write(STATS,stats);save();render();if(!s.pending)showEnd()}
+function inspectItem(key){
+ if(!canAct()||!s.inventory[key])return;
+ let it=ITEMS[key],blocked=(key==='fuse'&&s.pShield)||(key==='coil'&&s.boost)||(key==='lens'&&s.dark);
+ showModal('<div class="eyebrow">Предмет · не тратит ход</div><h2>'+it.name+'</h2><p>'+it.desc+'</p><div class="tutorial-demo">Осталось: '+s.inventory[key]+'</div>'+(blocked?'<p>Сейчас использовать этот предмет нельзя.</p>':'<button class="mode primary" id="useItem"><span><strong>ПРИМЕНИТЬ</strong></span><span>›</span></button>')+'<button class="plain-btn" id="cancel">Вернуться к игре</button>');
+ if(!blocked)$('useItem').onclick=()=>{closeModal();itemUse(key)};
+ $('cancel').onclick=closeModal
+}
+function itemUse(key){
+ if(!canAct()||!s.inventory[key])return;
+ if((key==='fuse'&&s.pShield)||(key==='coil'&&s.boost)){s.notice='Этот контур уже активен.';commit();return}
+ if(key==='lens'&&s.dark){s.notice='Линза бесполезна в темноте.';commit();return}
+ s.inventory[key]--;
+ switch(key){
+ case'lens':{let v=s.deck[0];if(s.fear>=65&&Math.random()<.35){v=1-v;log('Изображение в линзе дрожит.')}s.scan=v?'АКТИВНЫЙ':'ПУСТОЙ';s.notice='Линза: следующий заряд '+s.scan.toLowerCase()+'. '+(s.fear>=65?'При высоком страхе показание может быть ложным.':'Можешь принять решение на основе этого.')+' Твой ход.';break}
+ case'fuse':s.pShield=true;s.notice='Щит активирован. Следующая успешная атака Дилера не нанесёт тебе урон.';break;
+ case'coil':s.boost=true;s.notice='Катушка активирована: следующая атака активным зарядом нанесёт двойной урон.';break;
+ case'talisman':{let old=s.fear;fear(-30);s.dark=false;s.notice='Амулет: страх −'+(old-s.fear)+'%. Свет восстановлен.';break}
+ }
+ log(s.notice);audio();commit()
+}
 function deal(){if(!canAct()||s.usedDeal)return;let keys=Object.keys(s.inventory).filter(k=>s.inventory[k]>0);if(!keys.length){say('«Тебе нечем платить.»');render();return}showModal('<div class="eyebrow">Предложение Дилера</div><h2>Сделка</h2><p>Отдай один предмет на выбор. Взамен механизм уберёт ближайший заряд, не раскрывая его. Только один раз за раунд.</p>'+keys.map(k=>'<button class="mode" data-sac="'+k+'"><span><strong>'+ITEMS[k].name+'</strong><small>Отдать ×1</small></span><span>›</span></button>').join('')+'<button class="plain-btn" id="cancel">Отказаться</button>');$('modal').querySelectorAll('[data-sac]').forEach(b=>b.onclick=()=>sacrifice(b.dataset.sac));$('cancel').onclick=closeModal}
-function sacrifice(k){if(!s.inventory[k]||s.usedDeal)return;s.inventory[k]--;s.usedDeal=true;draw();fear(10);log('Сделка заключена. Один заряд исчез, его тип неизвестен.');say('«Верно. Иногда незнание — благо.»');if(!s.deck.length)reload();closeModal();commit()}
+function sacrifice(k){if(!s.inventory[k]||s.usedDeal)return;s.inventory[k]--;s.usedDeal=true;draw();fear(10);log('Сделка заключена. Один заряд исчез, его тип неизвестен.');say('«Верно. Иногда незнание — благо.»');s.notice='Один заряд убран. Страх повысился. Твой ход.';if(!s.deck.length)reload();closeModal();commit()}
 function escape(){if(!canAct())return;let unlocked=s.round>=2&&s.ventCount>=2&&s.fear<=45;showModal('<div class="eyebrow">Запасной выход</div><h2>'+(unlocked?'Дверь открыта':'Заперто')+'</h2><p>'+(unlocked?'Ты можешь выйти из камеры. Дилер не остановит тебя. Но поединок останется незавершённым.':'Дверь отзовётся во второй комнате или позже, если ты рассеешь хотя бы два заряда за этот раунд и удержишь страх на уровне 45% или ниже.')+'</p>'+(unlocked?'<button class="mode primary" id="leave"><span><strong>УЙТИ</strong><small>Альтернативная концовка</small></span><span>›</span></button>':'')+'<button class="plain-btn" id="cancel">Вернуться к столу</button>');if(unlocked)$('leave').onclick=()=>finish('escape');$('cancel').onclick=closeModal}
-function render(){let q=s||{mode:'story',round:1,p:4,d:4,maxP:4,maxD:4,deck:[1,0,1,0,0],fear:0,inventory:inv(),turn:'none',log:[],speech:'«Ты всё-таки пришёл.»',phase:'idle'},playing=q.phase==='play'&&q.turn==='player'&&!modalOpen;let label=q.mode==='endless'?'БЕСКОНЕЧНОСТЬ':q.mode==='nightmare'?'КОШМАР':'ИСТОРИЯ';$('chapter').textContent=label+' / '+String(q.round).padStart(2,'0');$('speech').textContent=q.speech;$('stage').classList.toggle('dark',!!q.dark);for(let [prefix,h,max] of [['p',q.p,q.maxP],['d',q.d,q.maxD]]){$(prefix+'Num').textContent=h+'/'+max+((prefix==='p'?q.pShield:q.dShield)?' ◇':'');$(prefix+'Hp').replaceChildren(...Array.from({length:max},(_,i)=>{let el=document.createElement('span');el.className='segment'+(i<h?' live':'');return el}))}
-let r=q.deck.filter(Boolean).length,b=q.deck.length-r,hidden=q.dark||q.mode==='nightmare'||q.fear>=80;$('cells').replaceChildren(...Array.from({length:q.deck.length},(_,i)=>{let el=document.createElement('i');el.className='cell '+(hidden?'unknown':i<r?'red':'neutral');return el}));$('counts').textContent=hidden?'Содержимое скрыто · '+q.deck.length+' зарядов':r+' активных · '+b+' пустых';$('scan').textContent=q.scan?'Линза: '+q.scan:q.boost?'Импульс ×2':q.dark?'НЕТ СВЕТА':'Порядок скрыт';$('scan').className=q.scan==='АКТИВНЫЙ'?'danger':q.scan==='ПУСТОЙ'?'calm':'';$('turn').textContent=q.turn==='player'?'Твой ход':q.turn==='dealer'?'Ход Дилера':'Пауза';$('turn').classList.toggle('enemy',q.turn==='dealer');$('fear').style.width=q.fear+'%';$('fearNum').textContent=q.fear+'%';$('attack').disabled=!playing;$('vent').disabled=!playing;$('deal').disabled=!playing||q.usedDeal;$('escape').disabled=!playing;$('itemHint').textContent=q.dark?'Свет отключён':'Нажми для применения';$('inventory').replaceChildren(...Object.entries(ITEMS).map(([k,it])=>{let b=document.createElement('button');b.className='item';b.setAttribute('aria-label',it.name+': '+it.desc);b.title=it.desc;b.disabled=!playing||!q.inventory[k];b.innerHTML='<span class="count">×'+q.inventory[k]+'</span><span class="item-symbol">'+it.symbol+'</span><span class="item-name">'+it.name+'</span>';b.onclick=()=>itemUse(k);return b}));$('log').replaceChildren(...q.log.map(line=>{let p=document.createElement('p');p.textContent='› '+line;return p}));$('sound').textContent=audioOn?'♪ Вкл':'♪ Выкл'}
+function render(){let q=s||{mode:'story',round:1,p:4,d:4,maxP:4,maxD:4,deck:[1,0,1,0,0],fear:0,inventory:inv(),turn:'none',log:[],speech:'«Ты всё-таки пришёл.»',phase:'idle'},playing=q.phase==='play'&&q.turn==='player'&&!q.pending&&!modalOpen;let label=q.mode==='endless'?'БЕСКОНЕЧНОСТЬ':q.mode==='nightmare'?'КОШМАР':'ИСТОРИЯ';$('chapter').textContent=label+' / '+String(q.round).padStart(2,'0');$('speech').textContent=q.speech;$('stage').classList.toggle('dark',!!q.dark);for(let [prefix,h,max] of [['p',q.p,q.maxP],['d',q.d,q.maxD]]){$(prefix+'Num').textContent=h+'/'+max+((prefix==='p'?q.pShield:q.dShield)?' ◇':'');$(prefix+'Hp').replaceChildren(...Array.from({length:max},(_,i)=>{let el=document.createElement('span');el.className='segment'+(i<h?' live':'');return el}))}
+let r=q.deck.filter(Boolean).length,b=q.deck.length-r,hidden=q.dark||q.mode==='nightmare'||q.fear>=80;$('cells').replaceChildren(...Array.from({length:q.deck.length},(_,i)=>{let el=document.createElement('i');el.className='cell '+(hidden?'unknown':i<r?'red':'neutral');return el}));$('counts').textContent=hidden?'Содержимое скрыто · '+q.deck.length+' зарядов':r+' красных (активных) · '+b+' серых (пустых)';$('scan').textContent=q.scan?'Линза: '+q.scan:q.boost?'Импульс ×2':q.dark?'НЕТ СВЕТА':'Порядок скрыт';$('scan').className=q.scan==='АКТИВНЫЙ'?'danger':q.scan==='ПУСТОЙ'?'calm':'';$('turn').textContent=q.pending?'Результат хода':q.turn==='player'?'Твой ход':q.turn==='dealer'?'Ход Дилера':'Пауза';$('turn').classList.toggle('enemy',q.turn==='dealer');$('fear').style.width=q.fear+'%';$('fearNum').textContent=q.fear+'%';$('attack').disabled=!playing;$('vent').disabled=!playing;$('deal').disabled=!playing||q.usedDeal;$('escape').disabled=!playing;$('itemHint').textContent=q.dark?'Свет отключён':'Не тратят ход';$('inventory').replaceChildren(...Object.entries(ITEMS).map(([k,it])=>{let b=document.createElement('button');b.className='item';b.setAttribute('aria-label',it.name+': '+it.desc);b.title=it.desc;b.disabled=!playing||!q.inventory[k];b.innerHTML='<span class="count">×'+q.inventory[k]+'</span><span class="item-symbol">'+it.symbol+'</span><span class="item-name">'+it.name+'</span><span class="item-effect">'+it.effect+'</span>';b.onclick=()=>inspectItem(k);return b}));$('log').replaceChildren(...q.log.map(line=>{let p=document.createElement('p');p.textContent='› '+line;return p}));$('sound').textContent=audioOn?'♪ Вкл':'♪ Выкл';renderResult(q,hidden)}
+function renderResult(q,hidden){
+ let pending=q.pending,waiting=q.phase==='play'&&q.turn==='dealer';
+ let visible=!!pending||waiting;
+ $('actions').hidden=visible;
+ $('turnGuide').hidden=visible||q.phase!=='play';
+ $('result').hidden=!visible;
+ $('notice').hidden=!q.notice||visible;
+ $('notice').textContent=q.notice||'';
+ $('chargeHelp').textContent=hidden?'Сейчас состав скрыт.':'Красный заряд наносит урон, серый — нет. Порядок скрыт.';
+ if(!visible)return;
+ let card=pending||{actor:'ДИЛЕР',title:'Ход противника',desc:'Дилер ждёт. Нажми кнопку, когда будешь готов увидеть его ход.',extra:'',tone:'neutral',symbol:'◇'};
+ $('result').setAttribute('data-tone',card.tone);$('resultActor').textContent=card.actor;$('resultTitle').textContent=card.title;$('resultDesc').textContent=card.desc;$('resultExtra').textContent=card.extra||'';$('resultExtra').hidden=!card.extra;$('resultSymbol').textContent=card.symbol;
+ $('continueTurn').textContent=q.phase==='ended'?'Посмотреть концовку →':q.phase==='between'?'Итоги раунда →':q.turn==='dealer'?'Показать ход Дилера →':'Продолжить мой ход →';
+ $('continueTurn').disabled=modalOpen;
+}
 function showModal(html){modalOpen=true;clearTimeout(timer);$('modal').innerHTML=html;$('overlay').hidden=false;render()}
 function closeModal(){modalOpen=false;$('overlay').hidden=true;render();schedule()}
 function modeButton(mode,title,sub,primary=false){return '<button class="mode '+(primary?'primary':'')+'" data-mode="'+mode+'"><span><strong>'+title+'</strong><small>'+sub+'</small></span><span>›</span></button>'}
-function showMenu(){let resume=s&&['play','between'].includes(s.phase);showModal('<div class="menu-image"></div><div class="eyebrow">Obsidian Software Works</div><h1>LAST<br>CHANCE</h1><p>Ты просыпаешься в закрытой камере. Напротив — Дилер. На столе механизм с неизвестной последовательностью зарядов.</p>'+(resume?'<button class="mode primary" id="resume"><span><strong>ПРОДОЛЖИТЬ</strong><small>Раунд '+s.round+'</small></span><span>›</span></button>':'')+modeButton('story','ИСТОРИЯ','Три комнаты. Три испытания.',!resume)+modeButton('endless','БЕСКОНЕЧНОСТЬ','Сопротивляйся как можно дольше.')+modeButton('nightmare','КОШМАР','Скрыты заряды, больше страха.')+'<div class="stats-box"><div class="stat"><strong>'+stats.wins+'</strong>Победы</div><div class="stat"><strong>'+stats.escapes+'</strong>Побеги</div><div class="stat"><strong>'+stats.best+'</strong>Рекорд</div></div><button class="plain-btn" id="startRules">Правила игры</button>');$('modal').querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{let m=b.dataset.mode;if(resume){showModal('<h2>Новая игра?</h2><p>Текущая партия будет заменена.</p><button class="mode primary" id="confirm"><span><strong>НАЧАТЬ ЗАНОВО</strong></span><span>›</span></button><button class="plain-btn" id="cancel">Отмена</button>');$('confirm').onclick=()=>start(m);$('cancel').onclick=showMenu}else start(m)});if(resume)$('resume').onclick=()=>s.phase==='between'?showBetween():closeModal();$('startRules').onclick=()=>showRules(showMenu)}
+function showMenu(){let resume=s&&(['play','between'].includes(s.phase)||!!s.pending);showModal('<div class="menu-image"></div><div class="eyebrow">Obsidian Software Works</div><h1>LAST<br>CHANCE</h1><p>Ты просыпаешься в закрытой камере. Напротив — Дилер. На столе механизм с неизвестной последовательностью зарядов.</p>'+(resume?'<button class="mode primary" id="resume"><span><strong>ПРОДОЛЖИТЬ</strong><small>Раунд '+s.round+'</small></span><span>›</span></button>':'')+'<button class="mode" id="tutorial"><span><strong>ОБУЧЕНИЕ</strong><small>Потренируйся без риска · 4 шага</small></span><span>›</span></button>'+modeButton('story','ИСТОРИЯ','Три комнаты. Для первого прохождения.',!resume)+modeButton('endless','БЕСКОНЕЧНОСТЬ','Сопротивляйся как можно дольше.')+modeButton('nightmare','КОШМАР','Скрыты заряды, больше страха.')+'<div class="stats-box"><div class="stat"><strong>'+stats.wins+'</strong>Победы</div><div class="stat"><strong>'+stats.escapes+'</strong>Побеги</div><div class="stat"><strong>'+stats.best+'</strong>Рекорд</div></div><button class="plain-btn" id="startRules">Правила игры</button>');$('modal').querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{let m=b.dataset.mode;if(resume){showModal('<h2>Новая игра?</h2><p>Текущая партия будет заменена.</p><button class="mode primary" id="confirm"><span><strong>НАЧАТЬ ЗАНОВО</strong></span><span>›</span></button><button class="plain-btn" id="cancel">Отмена</button>');$('confirm').onclick=()=>beginMode(m);$('cancel').onclick=showMenu}else beginMode(m)});if(resume)$('resume').onclick=()=>s.pending?closeModal():s.phase==='between'?showBetween():closeModal();$('tutorial').onclick=()=>tutorial(0,null);$('startRules').onclick=()=>showRules(showMenu)}
+function beginMode(mode){if(mode==='story'&&!read('lc-tutorial-v2',false))tutorial(0,mode);else start(mode)}
+const LESSON=[
+ {title:'Два типа зарядов',body:'В механизме лежат красные (активные) и серые (пустые) заряды. Их порядок неизвестен. Ты и Дилер по очереди используете один механизм.',demo:'<b>Пример состава</b><div class="charges"><i class="cell red"></i><i class="cell neutral"></i><i class="cell neutral"></i></div>1 активный и 2 пустых. Это не порядок.',next:'Попробовать линзу'},
+ {title:'Линза',body:'Предметы не расходуют ход. Линза покажет следующий заряд. В тренировке он точно пустой.',demo:'<b>Линза: ПУСТОЙ заряд</b>Сейчас выгодно сбросить заряд: ты сохранишь ход.',next:'Сбросить пустой заряд'},
+ {title:'Ход сохранён',body:'Серый заряд рассеялся. Теперь у тебя ещё один ход. В тренировке следующий заряд активный — направь его в Дилера.',demo:'<b>✓ Сброс успешен</b>Очки жизни не изменились. Следующий ход — твой.',next:'Атаковать Дилера'},
+ {title:'Активный импульс',body:'Дилер потерял 1 очко жизни. После любой атаки ход переходит сопернику. Игра остановится и будет ждать твоего нажатия — спешить не нужно.',demo:'<b>ϟ Дилер: 3 из 4 очков жизни</b>Нажми «Показать ход Дилера», когда будешь готов. После его хода ты также увидишь результат.',next:'Завершить обучение'}
+];
+function tutorial(i,mode){
+ let lesson=LESSON[i];
+ showModal('<div class="eyebrow tutorial-label">Обучение · '+(i+1)+' из 4</div><h2>'+lesson.title+'</h2><p>'+lesson.body+'</p><div class="tutorial-demo">'+lesson.demo+'</div><button class="mode primary" id="tutorialNext"><span><strong>'+lesson.next+'</strong></span><span>›</span></button><button class="plain-btn" id="tutorialSkip">'+(mode?'Пропустить и начать':'Вернуться в меню')+'</button>');
+ $('tutorialNext').onclick=()=>{if(i+1<LESSON.length)tutorial(i+1,mode);else{write('lc-tutorial-v2',true);mode?start(mode):showMenu()}};
+ $('tutorialSkip').onclick=()=>{if(mode){write('lc-tutorial-v2',true);start(mode)}else showMenu()}
+}
 function showBetween(){showModal('<div class="eyebrow">Раунд '+s.round+' завершён</div><h2>Ты выстоял.</h2><p>Дилер исчезает. Дверь позади него открывается. В следующей комнате — новый механизм и более опасный соперник.</p><button class="mode primary" id="next"><span><strong>СЛЕДУЮЩАЯ КОМНАТА</strong></span><span>›</span></button><button class="plain-btn" id="backMenu">В меню</button>');$('next').onclick=advance;$('backMenu').onclick=showMenu}
 function showEnd(){let o=s.outcome,title=o==='win'?'Ты свободен.':o==='escape'?'За пределами камеры.':'Камера закрыта.';let subtitle=o==='win'?'Дилер проиграл. Механизм замолкает.':o==='escape'?'Ты отверг его правила и нашёл другой выход.':'Дилер забирает победу. Но ты можешь начать снова.';showModal('<div class="eyebrow">'+(o==='loss'?'Поражение':'Концовка открыта')+'</div><h2>'+title+'</h2><p>'+subtitle+'</p><div class="stats-box"><div class="stat"><strong>'+s.round+'</strong>Раунд</div><div class="stat"><strong>'+s.actions+'</strong>Ходы</div></div><button class="mode primary" id="again"><span><strong>ЕЩЁ РАЗ</strong></span><span>›</span></button><button class="plain-btn" id="backMenu">В главное меню</button>');$('again').onclick=()=>start(s.mode);$('backMenu').onclick=showMenu}
 function showRules(back=closeModal){showModal('<div class="eyebrow">Инструкция</div><h2>Правила камеры</h2><p><b>Цель:</b> лишить Дилера стабильности раньше, чем он лишит её тебя. В начале серии известны количества активных и пустых зарядов, но их порядок случаен.</p><p><b>Импульс:</b> активный заряд наносит 1 урон противнику, пустой ничего не делает. После любого импульса ход переходит.</p><p><b>Сброс:</b> рассеивает заряд. Пустой — оставляет тебе ход. Активный — передаёт ход и повышает страх.</p>'+Object.values(ITEMS).map(x=>'<p><b>'+x.name+':</b> '+x.desc+'</p>').join('')+'<p><b>Страх:</b> при 65% линза иногда ошибается, при 80% скрывается состав. Дилер может блефовать и чаще атакует, если замечает осторожную тактику. Свет может отключаться со второго раунда.</p><p><b>Сделка и дверь:</b> один обмен в раунде; побег открывается после второго сброса с 2-го раунда при страхе ≤45%.</p><button class="mode primary" id="closeRules"><span><strong>ПОНЯТНО</strong></span><span>›</span></button>');$('closeRules').onclick=back}
-$('attack').onclick=()=>playerAct('attack');$('vent').onclick=()=>playerAct('vent');$('deal').onclick=deal;$('escape').onclick=escape;$('menu').onclick=showMenu;$('rules').onclick=()=>showRules(s?.phase==='play'?closeModal:showMenu);$('sound').onclick=()=>{audioOn=!audioOn;write('lc-audio',audioOn);audio();render()};
+$('continueTurn').onclick=continueTurn;$('attack').onclick=()=>playerAct('attack');$('vent').onclick=()=>playerAct('vent');$('deal').onclick=deal;$('escape').onclick=escape;$('menu').onclick=showMenu;$('rules').onclick=()=>showRules(s?.phase==='play'||s?.pending?closeModal:showMenu);$('sound').onclick=()=>{audioOn=!audioOn;write('lc-audio',audioOn);audio();render()};
 if(s&&(!Array.isArray(s.deck)||!s.inventory||!Array.isArray(s.log)))s=null;render();showMenu();
 </script>
 </body></html>
